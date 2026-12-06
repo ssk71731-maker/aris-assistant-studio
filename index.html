@@ -87,25 +87,56 @@ function createAssistant(){
     `<div class="result"><b>${name}</b><p>Language: ${language}</p><p>Personality: ${personality}</p><p>Assistant created for prototype testing!</p></div>`;
 }
 
+
 function speak(){
   if(!("speechSynthesis" in window)){
-    document.getElementById("voiceStatus").textContent="Voice support available nahi hai.";
+    alert("Voice support available nahi hai.");
     return;
   }
+
   speechSynthesis.cancel();
-  const name=document.getElementById("name").value.trim() || "A.R.I.S.";
-  const language=document.getElementById("language").value;
-  const message=language==="hi-IN"
-    ? "Namaste! Main A.R.I.S. hoon. Main aapki assistant hoon."
-    : language==="or-IN"
-    ? "Namaskar! Mu A.R.I.S. Apanankara assistant."
-    : "Hello! I am your personal assistant.";
-  const utterance=new SpeechSynthesisUtterance(message);
-  utterance.lang=language;
-  utterance.rate=0.9;
+
+  const language = document.getElementById("language").value;
+  const voices = speechSynthesis.getVoices();
+
+  const femaleVoice = voices.find(v =>
+    v.lang.toLowerCase().startsWith(language.split("-")[0]) &&
+    /female|woman|zira|samantha|heera|veena/i.test(v.name)
+  );
+
+  let message;
+
+  if(language === "hi-IN"){
+    message = "नमस्ते! मैं ए, आर, आई, एस हूँ। मैं आपकी असिस्टेंट हूँ।";
+  } else if(language === "or-IN"){
+    message = "ନମସ୍କାର! ମୁଁ ଏ, ଆର୍, ଆଇ, ଏସ୍।";
+  } else {
+    message = "Hello! I am A, R, I, S. Your personal assistant.";
+  }
+
+  const utterance = new SpeechSynthesisUtterance(message);
+
+  utterance.lang = language;
+  utterance.rate = 0.85;
+  utterance.pitch = 1.15;
+
+  if(femaleVoice){
+    utterance.voice = femaleVoice;
+  }
+
+  utterance.onstart = () => {
+    document.getElementById("voiceStatus").textContent =
+      "A.R.I.S. voice is speaking...";
+  };
+
+  utterance.onend = () => {
+    document.getElementById("voiceStatus").textContent =
+      "Voice test completed.";
+  };
+
   speechSynthesis.speak(utterance);
-  document.getElementById("voiceStatus").textContent="Voice test running...";
 }
+  
 </script>
 </body>
 </html>
