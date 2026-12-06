@@ -107,11 +107,11 @@ function speak(){
   let message;
 
   if(language === "hi-IN"){
-    message = "नमस्ते! मैं ए, आर, आई, एस हूँ। मैं आपकी असिस्टेंट हूँ।";
-  } else if(language === "or-IN"){
-    message = "ନମସ୍କାର! ମୁଁ ଏ, ଆର୍, ଆଇ, ଏସ୍।";
-  } else {
-    message = "Hello! I am A, R, I, S. Your personal assistant.";
+  message = "नमस्ते! मैं आरिस हूँ। मैं आपकी असिस्टेंट हूँ।";
+} else if(language === "or-IN"){
+  message = "ନମସ୍କାର! ମୁଁ ଆରିସ୍।";
+} else {
+  message = "Hello! I am Aris, your personal assistant.";
   }
 
   const utterance = new SpeechSynthesisUtterance(message);
