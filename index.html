@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.R.I.S. Assistant Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;background:#121a30;border-bottom:1px solid #29334d}
+.logo{font-size:25px;font-weight:bold;color:#71d9ff}
+header p{color:#aab7ce;margin-bottom:0}
+main{max-width:750px;margin:25px auto;padding:16px}
+.card{background:#151f36;padding:22px;border-radius:16px;margin-bottom:20px}
+h2{margin-top:0}
+label{display:block;margin:14px 0 7px;color:#c5d2e9}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #394867;background:#0d162b;color:white;font-size:16px}
+button{padding:13px 18px;border:0;border-radius:9px;background:#39bdf5;color:#071321;font-weight:bold;font-size:15px;margin-top:17px;cursor:pointer}
+.secondary{background:#293957;color:white;margin-left:6px}
+.result{padding:14px;background:#0d162b;border-radius:10px;margin-top:12px}
+.small{color:#9eabc3;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">A.R.I.S. STUDIO</div>
+  <p>Build your own AI assistant</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Create Your Assistant</h2>
+    <p class="small">Apna personal AI assistant customize karo.</p>
+
+    <label>Assistant Name</label>
+    <input id="name" placeholder="Example: A.R.I.S.">
+
+    <label>Language</label>
+    <select id="language">
+      <option value="hi-IN">Hindi</option>
+      <option value="en-US">English</option>
+      <option value="or-IN">Odia</option>
+    </select>
+
+    <label>Personality</label>
+    <select id="personality">
+      <option>Friendly</option>
+      <option>Professional</option>
+      <option>Helpful</option>
+      <option>Creative</option>
+    </select>
+
+    <button onclick="createAssistant()">Create Assistant</button>
+    <div id="result"></div>
+  </section>
+
+  <section class="card">
+    <h2>Voice Test</h2>
+    <p class="small">Browser ki available voice se greeting test karo.</p>
+    <button onclick="speak()">Test Female Voice</button>
+    <button class="secondary" onclick="speechSynthesis.cancel()">Stop Voice</button>
+    <p id="voiceStatus" class="small"></p>
+  </section>
+
+  <section class="card">
+    <h2>Coming Soon</h2>
+    <p>• AI Voice Conversation</p>
+    <p>• Smart Memory</p>
+    <p>• Odia Language Support</p>
+    <p>• AI Vision</p>
+    <p>• Personal Assistant Marketplace</p>
+    <p class="small">Prototype testing version 0.1</p>
+  </section>
+</main>
+
+<script>
+function createAssistant(){
+  const name=document.getElementById("name").value.trim();
+  const language=document.getElementById("language").value;
+  const personality=document.getElementById("personality").value;
+  if(!name){
+    alert("Assistant ka naam likho.");
+    return;
+  }
+  document.getElementById("result").innerHTML=
+    `<div class="result"><b>${name}</b><p>Language: ${language}</p><p>Personality: ${personality}</p><p>Assistant created for prototype testing!</p></div>`;
+}
+
+function speak(){
+  if(!("speechSynthesis" in window)){
+    document.getElementById("voiceStatus").textContent="Voice support available nahi hai.";
+    return;
+  }
+  speechSynthesis.cancel();
+  const name=document.getElementById("name").value.trim() || "A.R.I.S.";
+  const language=document.getElementById("language").value;
+  const message=language==="hi-IN"
+    ? "Namaste! Main A.R.I.S. hoon. Main aapki assistant hoon."
+    : language==="or-IN"
+    ? "Namaskar! Mu A.R.I.S. Apanankara assistant."
+    : "Hello! I am your personal assistant.";
+  const utterance=new SpeechSynthesisUtterance(message);
+  utterance.lang=language;
+  utterance.rate=0.9;
+  speechSynthesis.speak(utterance);
+  document.getElementById("voiceStatus").textContent="Voice test running...";
+}
+</script>
+</body>
+</html>
